@@ -12,7 +12,7 @@ class Solution:
         v = set()
         def tokenize(sentences):    
             for s in sentences:
-                for w in s.split(' '):
+                for w in s.split():
                     v.add(w)
         tokenize(positive)
         tokenize(negative)
@@ -24,7 +24,7 @@ class Solution:
         tensors = []
         def tensorize(sentences):    
             for s in sentences:
-                words = s.split(' ')
+                words = s.split()
                 tensors.append(torch.empty(len(words)))
                 for i, w in enumerate(words):
                     tensors[-1][i] = v_map[w]
